@@ -1,0 +1,7 @@
+# 런타임 의존성 (로컬 .venv 및 Streamlit Community Cloud 공통)
+streamlit>=1.40.0
+opencv-python-headless>=4.10.0
+numpy>=2.0.0
+pandas>=2.0.0
+Pillow>=11.0.0
+pillow-avif-plugin>=1.4.6
