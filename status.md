@@ -1,8 +1,8 @@
 # 프로젝트 진행 기록 (status.md)
 
 - **마지막 갱신일**: 2026-12-09
-- **현재 상태**: 8단계 구현 완료 (GitHub `winduser9/CoinTestApp` 연결·커밋·푸시 진행 · 사용자 확인 후 9단계 `pytest` 진입 대기)
-- **현재 활성 단계**: 8단계 — GitHub & Streamlit Community Cloud 게시 준비 (확인 대기)
+- **현재 상태**: 8단계 완료 (GitHub `winduser9/CoinTestApp` 연결·병합·푸시 완료 · 마지막 9단계 `pytest` 진행 승인 대기)
+- **현재 활성 단계**: 없음 (9단계 착수 전 사용자 확인 대기)
 - **기준 문서**: [prd.md](prd.md) · [plan.md](plan.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md)
 
 ---
@@ -19,7 +19,7 @@
 | 5단계 | 겹침·적층·밀집 접촉 후보 분리 고도화 (`test2·test3·test4·test6`) | 완료 | 2026-12-09 | `detector.py` 2차 완료 (`test1` 5/5, `test4` 81/81, `test5` 16/16, `test6` 3/3, `test2` 18/16, `test3` 29/26; `test1·5` 회귀 0건) |
 | 6단계 | 부분 가시(Partial Occlusion) 분류 및 배치 정확도 평가 | 완료 | 2026-12-09 | `classifier.py` 2차(마스크드 극좌표 에지 FFT NCC + 중심 제약 SIFT + 선형 원근 스케일 모델)·`evaluator.py` 완료. 전체 금액 정확도 **93.89%**(파일 평균 **96.33%**), `test1·4·5·6` 100% 일치 |
 | 7단계 | Streamlit 웹 앱 UI 구현 및 프라이버시 안전 연결 | 완료 | 2026-12-09 | [app.py](app.py) 구현 및 `http://localhost:8501` 크롬 실행 확인 완료 (`width="stretch"` 정리 포함) |
-| 8단계 | GitHub & Streamlit Community Cloud 게시 준비 (선택 B) | 확인 대기 | - | `.python-version`, `.streamlit/config.toml`, `README.md`, `requirements.txt` 완료, 하드코딩 경로 0건, `winduser9/CoinTestApp` 연결·푸시 — 사용자 확인 대기 |
+| 8단계 | GitHub & Streamlit Community Cloud 게시 준비 (선택 B) | 완료 | 2026-12-09 | `.python-version`, `.streamlit/config.toml`, `README.md`, `requirements.txt` 완료, 하드코딩 경로 0건, `winduser9/CoinTestApp` `main` 병합·푸시 완료 |
 | 9단계 | `pytest` 자동화 테스트 작성 및 최종 검증 | 대기 | - | 단위·회귀·프라이버시·배포 설정 테스트 |
 
 ---
@@ -39,6 +39,16 @@
 ---
 
 ## 3. 작업 로그
+
+### 2026-12-09 (8단계)
+- **수행 작업**:
+  - 배포 설정 파일([.python-version](.python-version), [.streamlit/config.toml](.streamlit/config.toml), [README.md](README.md), [requirements.txt](requirements.txt)) 정비 및 하드코딩 절대 경로 0건 검증.
+  - `origin` → `https://github.com/winduser9/CoinTestApp.git` 연결, 초기 커밋(`a71f253`, 35개 파일) 생성, `origin/main` 병합 및 `main` 브랜치 푸시.
+- **확인 결과**:
+  - `hardcoded paths: []`, `.venv/`·캐시·기존 연습 파일 `.gitignore` 정상 제외.
+  - `winduser9` 재인증 후 `origin/main`과 무충돌 병합 및 푸시 완료.
+- **다음 예정 작업**:
+  - 사용자 승인 후 마지막 **9단계(`pytest` 자동화 테스트 작성 및 실행)** 진행.
 
 ### 2026-12-09 (7단계)
 - **수행 작업**:
@@ -147,3 +157,4 @@
 | 2026-12-09 | 문서 갱신 | 의사결정 D-1(`sample image/` 유지), D-2(Python 3.13), D-5(GitHub 비공개 저장소), D-6(구·신 10원 및 `refer` 통합 합산), D-7(정확도 90% 이상 / 오차 10% 이하) 확정 및 `prd.md`·`plan.md`·`status.md` 반영 완료. 1단계 착수. | 완료 |
 | 2026-12-09 | 문서 갱신 | `sample image/test/test6.png`(구형 10원 1+100원 1+500원 1 겹침, JPEG) 신규 확인 → `prd.md`·`plan.md`·`answers.csv`에 6번째 테스트 이미지로 반영 | 완료 |
 | 2026-12-09 | 요구사항 추가 | 사용자 요청 반영: 원하는 임의의 이미지를 직접 로드(웹 업로드 + CLI `predict.py`)해 예측 결과·`answers.csv` 포맷 행을 출력하고, `answers.csv`에 등록된 파일명이면 정답 대비 비교도 함께 표시하도록 `prd.md`·`plan.md` 갱신 (사진 미저장·외부 미전송 규칙 유지) | 완료 |
+| 2026-12-09 | 이슈 해결 | `git push` 403(`LSB-01` vs `winduser9`) 및 원격 초기 커밋 차이 해결: `winduser9` 재인증 + 원격 `README.md` 삭제 후 `--allow-unrelated-histories` 무충돌 병합·푸시 완료 | 완료 |
